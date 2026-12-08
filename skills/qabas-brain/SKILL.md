@@ -23,6 +23,14 @@ Help Qabas discussions compound into useful, traceable decisions and implementat
 
 ## Preserve useful memory
 
-When the user asks to record or act on the outcome, update the appropriate `brain/` page with a concise current summary and links to its evidence or Discussion. Record settled choices in `brain/decisions.md`; keep implementation details in the owning code repository. If the conversation remains open, use a Discussion rather than writing an uncertain choice as a decision. Create issues only for scoped work in the owning repository, following the engineering improvement workflow when applicable.
+Use this lifecycle when the user asks to take a problem from exploration to delivery:
 
-Never publish sensitive customer information, secrets, or vulnerability details in the public brain or Discussions. External posts and repository writes require the authorization applicable to the task; a request to discuss does not by itself authorize publishing.
+1. **Explore in a Discussion.** Use Q&A for a problem or question whose cause is unclear, and Ideas for a proposed opportunity. Record affected users, evidence, impact, desired outcome, alternatives, and open questions. Search first and continue an existing thread when it fits.
+2. **Decide and scope.** Record a settled choice or validated insight in the relevant `brain/` page with its date and source link. Keep hypotheses labeled. Create an issue in the owning repository only when there is an actionable, scoped task with acceptance criteria; link the Discussion and brain entry. One Discussion may produce several issues.
+3. **Implement in a PR.** Link the owning issue and describe verification. Use `Closes #123` only when that PR fully completes an issue in the same repository; use `Closes owner/repo#123` for a different repository. Otherwise use `Refs #123` or a link. Merge and confirm the issue state before calling implementation complete.
+4. **Close the loop.** Update the Discussion with the issue and merged PR links and the outcome. Mark a Q&A answered or close a resolved thread as appropriate; keep an unresolved discussion open. Update the brain's current summary and any decision it supersedes.
+5. **Check the result.** Compare the shipped change with the original user or system problem. A merged PR proves code changed, not that the problem is solved. If evidence shows a remaining gap, continue the Discussion and scope follow-up work.
+
+When the user asks only to discuss, analyze, or suggest, return the recommendation without writing to GitHub. Repository writes and external posts require the authorization applicable to the task. Follow the engineering improvement workflow when filing an engineering improvement.
+
+Never publish sensitive customer information, secrets, or vulnerability details in the public brain or Discussions.
